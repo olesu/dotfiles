@@ -18,6 +18,9 @@ LINKS=(
   # Neovim (directory — too many nested files to enumerate)
   "nvim                                  $HOME/.config/nvim"
 
+  # Ghostty
+  "ghostty/config                        $HOME/.config/ghostty/config"
+
   # Claude Code — config
   "claude/CLAUDE.md                     $HOME/.claude/CLAUDE.md"
 

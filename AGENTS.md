@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents (Antigravity, Claude Code, etc.) when working with code in this repository.
 
 ## Repository Overview
 
@@ -9,6 +9,7 @@ Personal macOS dotfiles. Run `bash install.sh` to create all symlinks. iTerm2, z
 **Symlink targets (managed by `install.sh`):**
 
 - `nvim/` → `~/.config/nvim`
+- `ghostty/config` → `~/.config/ghostty/config`
 - `tmux/tmux.conf` → `~/.tmux.conf`
 - `gitmux/gitmux.conf` → `~/.gitmux.conf`
 - `git/gitconfig` → `~/.gitconfig`
@@ -80,6 +81,10 @@ Built on **LazyVim** framework. `init.lua` bootstraps `lua/config/lazy.lua`.
 
 Prefix is `Ctrl-a`. Vim-tmux-navigator enables seamless `Ctrl-hjkl` navigation between Neovim splits and tmux panes. TPM manages plugins; auto-installs if missing.
 
+### Ghostty (`ghostty/`)
+
+Terminal emulator config. Uses **Catppuccin Mocha** theme (matching tmux and Neovim) with `window-theme = dark` to force dark mode regardless of macOS system appearance.
+
 ### Starship
 
 No custom config tracked in this repo — uses Starship's built-in prompt defaults. (Previously had a Catppuccin Mocha `starship.toml`; removed in favor of defaults.)
@@ -90,7 +95,7 @@ Used exclusively for Neovim's Python provider (`pynvim`). Path is hardcoded in `
 
 ## Git workflow
 
-This is a personal repo — pushing directly to `main` is the normal workflow. Use the `/ship` skill to stage, commit, and push in one step.
+This is a personal repo — pushing directly to `main` is the normal workflow.
 
 ### launchd (`launchd/`)
 
@@ -114,7 +119,7 @@ Shell scripts called by launchd agents or run manually.
 
 - `janitor.sh` — runs `brew update`, `brew upgrade`, `brew autoremove`, `brew cleanup`, `brew doctor`
 - `supply_chain_check.sh` — verifies integrity of supply chain pins
-- `lib.sh` — shared helpers; source this in any script that needs `_gh()` (calls `$HOME/.local/bin/gh` directly to bypass PATH ordering issues in Claude Code's bash environment)
+- `lib.sh` — shared helpers; source this in any script that needs `_gh()` (calls `$HOME/.local/bin/gh` directly to bypass PATH ordering issues in agent bash environments)
 - `gh-repo-name.sh` — prints `owner/repo` for the current directory; exits non-zero with a message if not in a GitHub repo
 - `gh-issue-list.sh` — fetches open issues as JSON (`--limit 100`); accepts optional `--limit N`
 - `gh-issue-view.sh <number>` — fetches a single issue as JSON including comments
@@ -122,10 +127,10 @@ Shell scripts called by launchd agents or run manually.
 - `gh-issue-fields.sh <number>` — extracts title, state, labels, and body from an issue via `gh-issue-view.sh` piped through `jq`, for scripts that need a single field instead of ad-hoc JSON parsing
 - `gh-issue-create.sh <title> [label...]` — creates an issue; body is read from stdin, prints the created issue URL
 - `gh-label-list.sh` — fetches the current repo's labels as JSON (name, description)
-- `git-commit.sh <message>` — stages tracked changes (`git add -u`) and commits with the given message; used by `/ship`
-- `git-push.sh` — pushes the current branch; used by `/ship`
-- `git-snapshot.sh` — prints current branch, `git status`, `git diff`, and `git log --oneline -5` in one shot, for pre-commit review; used by `/ship`
-- `check-paired-issue.sh <commit message>` — advisory check for FlexLoan's paired cross-repo issue convention; not used by anything in this repo — invoked cross-repo by absolute path from the FlexLoan repos' own Claude Code hooks (`~/Developer/FlexLoan/{Backend,Swift-Frontend}/.claude/settings.json`), which is why it's centralized here instead of duplicated in each
+- `git-commit.sh <message>` — stages tracked changes (`git add -u`) and commits with the given message
+- `git-push.sh` — pushes the current branch
+- `git-snapshot.sh` — prints current branch, `git status`, `git diff`, and `git log --oneline -5` in one shot, for pre-commit review
+- `check-paired-issue.sh <commit message>` — advisory check for FlexLoan's paired cross-repo issue convention; not used by anything in this repo — invoked cross-repo by absolute path from the FlexLoan repos' own agent hooks (`~/Developer/FlexLoan/{Backend,Swift-Frontend}`), which is why it's centralized here instead of duplicated in each
 
 ### Claude skills (`claude/commands/`)
 
@@ -162,11 +167,11 @@ Slash commands available in any Claude Code session. Symlinked to `~/.claude/com
 
 Personal binary wrappers symlinked into `~/.local/bin/` (which is in `$PATH` ahead of Homebrew).
 
-- `gh` — wraps `/opt/homebrew/bin/gh`: unsets `GITHUB_TOKEN` before calling `op plugin run`, so Claude Code's injected token (which is often stale) doesn't override 1Password credentials.
+- `gh` — wraps `/opt/homebrew/bin/gh`: unsets `GITHUB_TOKEN` before calling `op plugin run`, so any agent's injected token (which is often stale) doesn't override 1Password credentials.
 
 ## Conventions
 
-- **Conventional Commits**: `<type>(<scope>): <message>` — scopes match directory names (zsh, nvim, tmux, starship)
+- **Conventional Commits**: `<type>(<scope>): <message>` — scopes match directory names (zsh, nvim, tmux, ghostty, starship)
 - **Neovim plugins**: add new plugin specs as individual files in `lua/plugins/`
 - **Zsh additions**: new shell functions go in `functions.zsh`, new aliases in `aliases.zsh`
 - The `nvim/lazy-lock.json` is the Neovim plugin lockfile — commit updates after `:Lazy sync`

@@ -1,0 +1,5 @@
+# Catppuccin Mocha — matches tmux and Neovim
+theme = Catppuccin Mocha
+
+# Force dark window chrome regardless of macOS system appearance
+window-theme = dark
