@@ -36,3 +36,11 @@
 	last = log -1 HEAD --stat
 	lg = log --graph --oneline --decorate --all
 	contributors = shortlog --summary --numbered
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[pull]
+	ff = only
