@@ -3,3 +3,10 @@ theme = Catppuccin Mocha
 
 # Force dark window chrome regardless of macOS system appearance
 window-theme = dark
+
+# Globally bind Ctrl+` to open the Quick Terminal
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
+# Stop GhosTTY's built-in shell integration from overwriting
+# titles with the foreground process name
+shell-integration-features = no-title
